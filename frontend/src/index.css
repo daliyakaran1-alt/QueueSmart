@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cream-50 text-charcoal-900 font-sans antialiased overflow-x-hidden;
+    /* Soft grain texture overlay */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+  }
+  
+  h1, h2, h3 {
+    @apply font-playfair tracking-tight;
+  }
+  
+  h4, h5, h6 {
+    @apply font-cormorant;
+  }
+  
+  /* Modern scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-cream-100;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-burgundy-500 rounded-full opacity-50;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-burgundy-600 opacity-100;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-cream-200/60 backdrop-blur-md border border-white/40 shadow-warm rounded-2xl transition-all duration-300;
+  }
+  
+  .glass-card:hover {
+    @apply shadow-warm-hover -translate-y-1 bg-cream-200/80;
+  }
+  
+  .btn-primary {
+    @apply bg-burgundy-500 text-white px-6 py-3 rounded-xl font-medium tracking-wide transition-all duration-300 shadow-warm;
+  }
+  
+  .btn-primary:hover {
+    @apply bg-burgundy-600 shadow-warm-hover -translate-y-0.5 scale-[1.02];
+  }
+  
+  .btn-secondary {
+    @apply border-2 border-gold-500 text-gold-500 px-6 py-3 rounded-xl font-medium tracking-wide transition-all duration-300;
+  }
+  
+  .btn-secondary:hover {
+    @apply bg-gold-500 text-white -translate-y-0.5 shadow-md;
+  }
+  
+  .input-field {
+    @apply w-full bg-cream-100/50 border-b-2 border-warmgrey-500/20 px-4 py-3 rounded-t-xl focus:outline-none focus:border-gold-500 transition-colors font-sans;
+  }
+  
+  /* Ensure number displays use the Bebas font */
+  .stat-number {
+    @apply font-bebas tracking-wider;
+  }
+}
+
+/* Custom cursor default hidden, handled by JS primarily but fallback here */
+@media (min-width: 768px) {
+  .custom-cursor-active * {
+    /* cursor: none !important; - Disabled to ensure visibility while preserving trail */
+  }
+}
+
+/* Hide default input arrows for numbers */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Custom scrollbar-hiding utility */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

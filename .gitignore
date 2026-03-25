@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Environment
+.env
+.env.local
+.env.production
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+ts_errors.txt
+ts_errors.log
+ts_out.txt
+errors.txt
+
+# Database
+*.db
+*.db-journal
+
+# Gemini
+.gemini/

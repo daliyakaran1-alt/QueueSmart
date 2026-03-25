@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: queuesmart-api
+    env: node
+    rootDir: backend
+    buildCommand: npm install && npx prisma generate
+    startCommand: npx tsx src/index.ts
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: DATABASE_URL
+        value: "file:./dev.db"
+      - key: FRONTEND_URL
+        value: "https://queuesmart.vercel.app"
+      - key: NODE_ENV
+        value: "production"
